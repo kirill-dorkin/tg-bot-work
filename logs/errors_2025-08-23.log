@@ -1,0 +1,312 @@
+2025-08-23 12:02:17 | ERROR    | __main__:main:239 | 💥 Критическая ошибка: Cannot close a running event loop
+2025-08-23 12:02:17 | ERROR    | __main__:main:240 | Детали ошибки:
+Traceback (most recent call last):
+
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 1006, in __run
+    raise exc
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 995, in __run
+    loop.run_until_complete(self.initialize())
+    │    │                  │    └ <function Application.initialize at 0x103a0f160>
+    │    │                  └ Application[bot=ExtBot[token=8258344231:AAH7jdTRZioOBQM-OCKnXLvZ0U3eeCujjlM]]
+    │    └ <function BaseEventLoop.run_until_complete at 0x102d39160>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 618, in run_until_complete
+    self._check_running()
+    │    └ <function BaseEventLoop._check_running at 0x102d39040>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 578, in _check_running
+    raise RuntimeError('This event loop is already running')
+
+RuntimeError: This event loop is already running
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 1017, in __run
+    loop.run_until_complete(self.shutdown())
+    │    │                  │    └ <function Application.shutdown at 0x103a0f280>
+    │    │                  └ Application[bot=ExtBot[token=8258344231:AAH7jdTRZioOBQM-OCKnXLvZ0U3eeCujjlM]]
+    │    └ <function BaseEventLoop.run_until_complete at 0x102d39160>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 618, in run_until_complete
+    self._check_running()
+    │    └ <function BaseEventLoop._check_running at 0x102d39040>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 578, in _check_running
+    raise RuntimeError('This event loop is already running')
+
+RuntimeError: This event loop is already running
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/Users/morfi/1234/run.py", line 258, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x103f6ff70>
+    │       └ <function run at 0x10258c5e0>
+    └ <module 'asyncio' from '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/a...
+
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+           │    │                  └ <coroutine object main at 0x103f55640>
+           │    └ <function BaseEventLoop.run_until_complete at 0x102d39160>
+           └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 629, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x102d390d0>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 596, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x102d3bc10>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 1890, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x102c87b80>
+    └ <Handle <TaskStepMethWrapper object at 0x103fbabb0>()>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/events.py", line 80, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <TaskStepMethWrapper object at 0x103fbabb0>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <TaskStepMethWrapper object at 0x103fbabb0>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <TaskStepMethWrapper object at 0x103fbabb0>()>
+
+> File "/Users/morfi/1234/run.py", line 234, in main
+    await bot.run()
+          │   └ <function JobSearchBot.run at 0x103f60c10>
+          └ <bot.JobSearchBot object at 0x103ff2640>
+
+  File "/Users/morfi/1234/bot.py", line 118, in run
+    await self.application.run_polling(
+          │    │           └ <function Application.run_polling at 0x103a0f550>
+          │    └ Application[bot=ExtBot[token=8258344231:AAH7jdTRZioOBQM-OCKnXLvZ0U3eeCujjlM]]
+          └ <bot.JobSearchBot object at 0x103ff2640>
+
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 818, in run_polling
+    return self.__run(
+           └ Application[bot=ExtBot[token=8258344231:AAH7jdTRZioOBQM-OCKnXLvZ0U3eeCujjlM]]
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 1022, in __run
+    loop.close()
+    │    └ <function _UnixSelectorEventLoop.close at 0x102d898b0>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/unix_events.py", line 58, in close
+    super().close()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/selector_events.py", line 89, in close
+    raise RuntimeError("Cannot close a running event loop")
+
+RuntimeError: Cannot close a running event loop
+2025-08-23 12:07:28 | ERROR    | __main__:main:239 | 💥 Критическая ошибка: Cannot close a running event loop
+2025-08-23 12:07:28 | ERROR    | __main__:main:240 | Детали ошибки:
+Traceback (most recent call last):
+
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 1006, in __run
+    raise exc
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 995, in __run
+    loop.run_until_complete(self.initialize())
+    │    │                  │    └ <function Application.initialize at 0x107c31040>
+    │    │                  └ Application[bot=ExtBot[token=8258344231:AAH7jdTRZioOBQM-OCKnXLvZ0U3eeCujjlM]]
+    │    └ <function BaseEventLoop.run_until_complete at 0x106f57160>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 618, in run_until_complete
+    self._check_running()
+    │    └ <function BaseEventLoop._check_running at 0x106f57040>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 578, in _check_running
+    raise RuntimeError('This event loop is already running')
+
+RuntimeError: This event loop is already running
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 1017, in __run
+    loop.run_until_complete(self.shutdown())
+    │    │                  │    └ <function Application.shutdown at 0x107c31160>
+    │    │                  └ Application[bot=ExtBot[token=8258344231:AAH7jdTRZioOBQM-OCKnXLvZ0U3eeCujjlM]]
+    │    └ <function BaseEventLoop.run_until_complete at 0x106f57160>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 618, in run_until_complete
+    self._check_running()
+    │    └ <function BaseEventLoop._check_running at 0x106f57040>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 578, in _check_running
+    raise RuntimeError('This event loop is already running')
+
+RuntimeError: This event loop is already running
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/Users/morfi/1234/run.py", line 258, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x1081a0790>
+    │       └ <function run at 0x1067aa5e0>
+    └ <module 'asyncio' from '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/a...
+
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+           │    │                  └ <coroutine object main at 0x108174ec0>
+           │    └ <function BaseEventLoop.run_until_complete at 0x106f57160>
+           └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 629, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x106f570d0>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 596, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x106f59c10>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 1890, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x106ea5b80>
+    └ <Handle <TaskStepMethWrapper object at 0x1081956a0>()>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/events.py", line 80, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <TaskStepMethWrapper object at 0x1081956a0>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <TaskStepMethWrapper object at 0x1081956a0>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <TaskStepMethWrapper object at 0x1081956a0>()>
+
+> File "/Users/morfi/1234/run.py", line 234, in main
+    await bot.run()
+          │   └ <function JobSearchBot.run at 0x10818e820>
+          └ <bot.JobSearchBot object at 0x10821f520>
+
+  File "/Users/morfi/1234/bot.py", line 117, in run
+    self.application.run_polling(
+    │    │           └ <function Application.run_polling at 0x107c31430>
+    │    └ Application[bot=ExtBot[token=8258344231:AAH7jdTRZioOBQM-OCKnXLvZ0U3eeCujjlM]]
+    └ <bot.JobSearchBot object at 0x10821f520>
+
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 818, in run_polling
+    return self.__run(
+           └ Application[bot=ExtBot[token=8258344231:AAH7jdTRZioOBQM-OCKnXLvZ0U3eeCujjlM]]
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 1022, in __run
+    loop.close()
+    │    └ <function _UnixSelectorEventLoop.close at 0x106fa78b0>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/unix_events.py", line 58, in close
+    super().close()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/selector_events.py", line 89, in close
+    raise RuntimeError("Cannot close a running event loop")
+
+RuntimeError: Cannot close a running event loop
+2025-08-23 12:12:19 | ERROR    | __main__:main:239 | 💥 Критическая ошибка: Cannot close a running event loop
+2025-08-23 12:12:19 | ERROR    | __main__:main:240 | Детали ошибки:
+Traceback (most recent call last):
+
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 1006, in __run
+    raise exc
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 995, in __run
+    loop.run_until_complete(self.initialize())
+    │    │                  │    └ <function Application.initialize at 0x10d842160>
+    │    │                  └ Application[bot=ExtBot[token=8258344231:AAH7jdTRZioOBQM-OCKnXLvZ0U3eeCujjlM]]
+    │    └ <function BaseEventLoop.run_until_complete at 0x10cb6c160>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 618, in run_until_complete
+    self._check_running()
+    │    └ <function BaseEventLoop._check_running at 0x10cb6c040>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 578, in _check_running
+    raise RuntimeError('This event loop is already running')
+
+RuntimeError: This event loop is already running
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 1017, in __run
+    loop.run_until_complete(self.shutdown())
+    │    │                  │    └ <function Application.shutdown at 0x10d842280>
+    │    │                  └ Application[bot=ExtBot[token=8258344231:AAH7jdTRZioOBQM-OCKnXLvZ0U3eeCujjlM]]
+    │    └ <function BaseEventLoop.run_until_complete at 0x10cb6c160>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 618, in run_until_complete
+    self._check_running()
+    │    └ <function BaseEventLoop._check_running at 0x10cb6c040>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 578, in _check_running
+    raise RuntimeError('This event loop is already running')
+
+RuntimeError: This event loop is already running
+
+
+During handling of the above exception, another exception occurred:
+
+
+Traceback (most recent call last):
+
+  File "/Users/morfi/1234/run.py", line 258, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x10ddb58b0>
+    │       └ <function run at 0x10c3bf5e0>
+    └ <module 'asyncio' from '/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/a...
+
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+           │    │                  └ <coroutine object main at 0x10dd89dc0>
+           │    └ <function BaseEventLoop.run_until_complete at 0x10cb6c160>
+           └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 629, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x10cb6c0d0>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 596, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x10cb6ec10>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/base_events.py", line 1890, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x10cabab80>
+    └ <Handle <TaskStepMethWrapper object at 0x10ddad5e0>()>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/events.py", line 80, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <TaskStepMethWrapper object at 0x10ddad5e0>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <TaskStepMethWrapper object at 0x10ddad5e0>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <TaskStepMethWrapper object at 0x10ddad5e0>()>
+
+> File "/Users/morfi/1234/run.py", line 234, in main
+    await bot.run()
+          │   └ <function JobSearchBot.run at 0x10dda3940>
+          └ <bot.JobSearchBot object at 0x10de34580>
+
+  File "/Users/morfi/1234/bot.py", line 117, in run
+    self.application.run_polling(
+    │    │           └ <function Application.run_polling at 0x10d842550>
+    │    └ Application[bot=ExtBot[token=8258344231:AAH7jdTRZioOBQM-OCKnXLvZ0U3eeCujjlM]]
+    └ <bot.JobSearchBot object at 0x10de34580>
+
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 818, in run_polling
+    return self.__run(
+           └ Application[bot=ExtBot[token=8258344231:AAH7jdTRZioOBQM-OCKnXLvZ0U3eeCujjlM]]
+  File "/Users/morfi/1234/venv/lib/python3.9/site-packages/telegram/ext/_application.py", line 1022, in __run
+    loop.close()
+    │    └ <function _UnixSelectorEventLoop.close at 0x10cbbc8b0>
+    └ <_UnixSelectorEventLoop running=True closed=False debug=False>
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/unix_events.py", line 58, in close
+    super().close()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/asyncio/selector_events.py", line 89, in close
+    raise RuntimeError("Cannot close a running event loop")
+
+RuntimeError: Cannot close a running event loop
